@@ -1,0 +1,130 @@
+{
+  "name": "xml-json-grid-viewer",
+  "displayName": "XML/JSON Data Grid Viewer",
+  "description": "View and edit XML and JSON files as an expandable grid, with XPath/JSONPath search and inline editing.",
+  "version": "0.0.1",
+  "publisher": "syoshino",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/syoshino/xml-json-datagrid-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/syoshino/xml-json-datagrid-vscode/issues"
+  },
+  "homepage": "https://github.com/syoshino/xml-json-datagrid-vscode#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "dataGridViewer.xmlEditor",
+        "displayName": "XML/JSON Data Grid Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.xml"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "dataGridViewer.jsonEditor",
+        "displayName": "XML/JSON Data Grid Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.json"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dataGridViewer.focusStructuredSearch",
+        "title": "Data Grid Viewer: Focus XPath/JSONPath Search"
+      },
+      {
+        "command": "dataGridViewer.focusTextSearch",
+        "title": "Data Grid Viewer: Focus Text Search"
+      },
+      {
+        "command": "dataGridViewer.nextMatch",
+        "title": "Data Grid Viewer: Next Search Match"
+      },
+      {
+        "command": "dataGridViewer.previousMatch",
+        "title": "Data Grid Viewer: Previous Search Match"
+      },
+      {
+        "command": "dataGridViewer.expandAll",
+        "title": "Data Grid Viewer: Expand All"
+      },
+      {
+        "command": "dataGridViewer.collapseAll",
+        "title": "Data Grid Viewer: Collapse All"
+      },
+      {
+        "command": "dataGridViewer.toggleTableView",
+        "title": "Data Grid Viewer: Toggle Table / Tree View"
+      },
+      {
+        "command": "dataGridViewer.formatDocument",
+        "title": "Data Grid Viewer: Format Document"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "dataGridViewer.focusStructuredSearch",
+        "key": "ctrl+shift+f",
+        "when": "activeCustomEditorId == dataGridViewer.xmlEditor || activeCustomEditorId == dataGridViewer.jsonEditor"
+      },
+      {
+        "command": "dataGridViewer.focusTextSearch",
+        "key": "ctrl+f",
+        "when": "activeCustomEditorId == dataGridViewer.xmlEditor || activeCustomEditorId == dataGridViewer.jsonEditor"
+      },
+      {
+        "command": "dataGridViewer.nextMatch",
+        "key": "F3",
+        "when": "activeCustomEditorId == dataGridViewer.xmlEditor || activeCustomEditorId == dataGridViewer.jsonEditor"
+      },
+      {
+        "command": "dataGridViewer.previousMatch",
+        "key": "shift+F3",
+        "when": "activeCustomEditorId == dataGridViewer.xmlEditor || activeCustomEditorId == dataGridViewer.jsonEditor"
+      },
+      {
+        "command": "dataGridViewer.toggleTableView",
+        "key": "ctrl+alt+t",
+        "when": "activeCustomEditorId == dataGridViewer.xmlEditor || activeCustomEditorId == dataGridViewer.jsonEditor"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "check": "tsc --noEmit",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "esbuild": "^0.28.1",
+    "@vscode/vsce": "^3.9.2"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.10",
+    "jsonc-parser": "^3.3.1",
+    "jsonpath-plus": "^10.4.0",
+    "saxes": "^6.0.0",
+    "xpath": "^0.0.34"
+  }
+}

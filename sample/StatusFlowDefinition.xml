@@ -1,0 +1,126 @@
+<StatusFlowDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ets="Envision.TravelManagement.StatusFlowExtensions.dll">
+	<StatusFlow RootId="ValidaEmissao" Descriptions="Fluxo de Status">
+		<Status ID="" Payable="true">
+			<Transitions>
+				<Transition StatusID="ValidaEmissao">Teste Conteúdo</Transition>
+			</Transitions>
+		</Status>
+		<Status ID="ValidaEmissao" Name="ValidaEmissao" Payable="true">
+			<Transitions>
+				<Transition StatusID="Emitido" Name="Emitido">Emitido Conteúdo</Transition>
+				<Transition StatusID="PendentePagamento" Name="Pendente Pagamento">Pendente de Pagamento</Transition>
+			</Transitions>
+			<Triggers>
+				<Trigger StatusID="Emitido">
+					<Conditions>
+						<ets:CheckFieldsValue>
+							<Parameters>
+								<Parameter Name="Emission.BalanceDue" Value="0"/>
+							</Parameters>
+						</ets:CheckFieldsValue>
+					</Conditions>
+				</Trigger>
+			</Triggers>
+		</Status>
+		<Status ID="PendentePagamento" Name="Pendente Link Pagamento" Payable="true">
+			<Transitions>
+				<Transition StatusID="Emitido" Name="Emitido"/>
+				<Transition StatusID="Cancelado" Name="Cancelado">
+					<Conditions>
+						<ets:IsPaymentOfType>
+							<Parameters>
+								<Parameter Name="Emission.BalanceDue" Value="0"/>
+							</Parameters>
+						</ets:IsPaymentOfType>
+					</Conditions>
+				</Transition>
+			</Transitions>
+			<Triggers>
+				<Trigger StatusID="Cancelado">
+					<Conditions>
+						<ets:IsPaymentOfType>
+							<Parameters>
+								<Parameter Name="PaymentStatus" Value="Confirmed"/>
+							</Parameters>
+						</ets:IsPaymentOfType>
+					</Conditions>
+				</Trigger>
+			</Triggers>
+		</Status>
+		<Status ID="Emitido" Name="Emitido" Final="true" Stage="0" Payable="true">
+			<Transitions>
+				<Transition StatusID="EmCancelamento" Name="Solicitar Cancelamento"/>
+				<Transition StatusID="AguardandoPagamento" Name="Aguardando Pagamento">
+					<Conditions>
+						<ets:IsConsultant/>
+					</Conditions>
+				</Transition>
+				<Transition StatusID="Cancelado" Name="Cancelar">
+					<Conditions>
+						<ets:IsAutomaticChange ValidationType="IsTrue"/>
+					</Conditions>
+				</Transition>
+			</Transitions>
+		</Status>
+		<Status ID="EmCancelamento" Name="Em Cancelamento" Stage="5" Payable="false">
+			<Transitions>
+				<Transition StatusID="Cancelado" Name="Cancelado">
+					<Conditions>
+						<ets:IsConsultant/>
+					</Conditions>
+				</Transition>
+				<Transition StatusID="AguardandoPagamento" Name="Aguardando Pagamento">
+					<Conditions>
+						<ets:IsConsultant/>
+					</Conditions>
+				</Transition>
+				<Transition StatusID="AguardandoPagamento" Name="Aguardando Pagamento">
+					<Conditions>
+						<ets:IsConsultant/>
+					</Conditions>
+				</Transition>
+			</Transitions>
+		</Status>
+		<Status ID="AguardandoPagamento" Name="AguardandoPagamento" Stage="2" Payable="true">
+			<Transitions>
+				<Transition StatusID="Faturado" Name="Faturado">
+					<Conditions>
+						<ets:IsConsultant/>
+					</Conditions>
+				</Transition>
+			</Transitions>
+		</Status>
+		<Status ID="Faturado" Name="Faturado" Final="true" Stage="10" Payable="false">
+			<Transitions>
+				<Transition StatusID="Cancelado" Name="Cancelado"/>
+			</Transitions>
+			<Transitions>
+				<Transition StatusID="Pago" Name="Pago">
+					<Conditions>
+						<ets:UserCanAct Type="BeforeDisplay" Description="Usuário pode atuar">
+							<Parameters>
+								<Parameter Name="PermissionGroupIds" Value="20411"/>
+							</Parameters>
+						</ets:UserCanAct>
+					</Conditions>
+				</Transition>
+			</Transitions>
+		</Status>
+		<Status ID="Cancelado" Name="Cancelado" Final="true" Stage="7" Canceled="true">
+			<Transitions>
+				<Transition StatusID="AguardandoPagamento" Name="Aguardando Pagamento"/>
+			</Transitions>
+			<Transition StatusID="TransferenciaDeValores" Name="Transferência de Valores">
+				<Conditions>
+					<ets:IsPayed/>
+				</Conditions>
+			</Transition>
+		</Status>
+		<Status ID="Pago" Name="Pago" Final="true" Stage="5" Payable="false"/>
+		<Status ID="TransferenciaDeValores" Name="Transferência de Valores" Final="true" Stage="7" Canceled="true" Payable="false">
+			<Transitions>
+				<Transition StatusID="Cancelado" Name="Cancelado"/>
+			</Transitions>
+		</Status>
+	</StatusFlow>
+</StatusFlowDefinition>

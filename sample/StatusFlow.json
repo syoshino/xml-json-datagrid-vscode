@@ -1,0 +1,60 @@
+{
+  "flowName": "Fluxo de Status",
+  "rootId": "ValidaEmissao",
+  "statuses": [
+    {
+      "id": "ValidaEmissao",
+      "name": "ValidaEmissao",
+      "payable": true,
+      "stage": 1,
+      "notes": null,
+      "transitions": [
+        { "statusId": "Emitido", "name": "Emitido", "content": "Emitido Conteúdo" },
+        { "statusId": "PendentePagamento", "name": "Pendente Pagamento", "content": "Pendente de Pagamento" }
+      ]
+    },
+    {
+      "id": "PendentePagamento",
+      "name": "Pendente Link Pagamento",
+      "payable": true,
+      "stage": 2,
+      "notes": null,
+      "transitions": [
+        { "statusId": "Emitido", "name": "Emitido" },
+        { "statusId": "Cancelado", "name": "Cancelado" }
+      ]
+    },
+    {
+      "id": "Emitido",
+      "name": "Emitido",
+      "final": true,
+      "payable": true,
+      "stage": 0,
+      "transitions": [
+        { "statusId": "EmCancelamento", "name": "Solicitar Cancelamento" },
+        { "statusId": "AguardandoPagamento", "name": "Aguardando Pagamento" },
+        { "statusId": "Cancelado", "name": "Cancelar" }
+      ]
+    },
+    {
+      "id": "Cancelado",
+      "name": "Cancelado",
+      "final": true,
+      "canceled": true,
+      "payable": false,
+      "stage": 7,
+      "transitions": [
+        { "statusId": "AguardandoPagamento", "name": "Aguardando Pagamento" }
+      ]
+    },
+    {
+      "id": "Pago",
+      "name": "Pago",
+      "final": true,
+      "payable": false,
+      "stage": 5,
+      "transitions": []
+    }
+  ],
+  "tags": ["financeiro", "emissao", "cancelamento"]
+}

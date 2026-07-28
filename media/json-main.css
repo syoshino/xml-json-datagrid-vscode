@@ -1,0 +1,23 @@
+/* JSON-specific additions on top of the shared main.css rules (row, toggle,
+   tag-name, attr-value, text-preview, table, drawer, inline forms, etc). */
+
+#jsonpath-input {
+  flex: 1 1 160px;
+  min-width: 120px;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent);
+  padding: 3px 6px;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+#jsonpath-status {
+  min-width: 70px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.type-select {
+  max-width: 90px;
+}
